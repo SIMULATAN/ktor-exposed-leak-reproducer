@@ -1,0 +1,25 @@
+product: jvm/app
+
+settings:
+  ktor:
+    enabled: true
+    version: 3.2.0-eap-1298
+    # version: 3.2.0-eap-1293 # last 3.2.0-eap build that works
+  jvm:
+    mainClass: org.jetbrains.amper.ktor.ApplicationKt
+
+repositories:
+  - id: ktor-eap
+    url: https://maven.pkg.jetbrains.space/public/p/ktor/eap
+
+dependencies:
+  - $ktor.server.core
+  - $ktor.server.netty
+  - $logback.classic
+  - com.zaxxer:HikariCP:7.0.0
+  - org.jetbrains.exposed:exposed-core:0.61.0
+  - org.jetbrains.exposed:exposed-jdbc:0.61.0
+  - org.postgresql:postgresql:42.7.7
+
+test-dependencies:
+  - $ktor.server.testHost
