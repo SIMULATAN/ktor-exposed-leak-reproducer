@@ -42,7 +42,13 @@ fun main(args: Array<String>) {
 	val db = Database.connect(dataSource)
 
 	transaction {
+		SchemaUtils.drop(MyTable)
 		SchemaUtils.create(MyTable)
+		(0..5).forEach { i ->
+			MyTable.insert {
+				it[name] = "Entry #$i"
+			}
+		}
 	}
 
 	embeddedServer(
@@ -50,16 +56,7 @@ fun main(args: Array<String>) {
 		port = 8080,
 		module = {
 			routing {
-				get("create") {
-					db.newSuspendedTransaction {
-                        MyTable.insert {
-							it[name] = "Hello, World!"
-                        }
-					}
-					call.respondText("Entry inserted.", status = HttpStatusCode.Created)
-				}
-
-				get("list") {
+				get {
 					db.newSuspendedTransaction {
 						val entries = MyTable.selectAll().map {
                             it[MyTable.name]
